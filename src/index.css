@@ -1,7 +1,208 @@
 :root {
   color-scheme: light dark;
+
+  --baseplate: #e7eaee;
+  --ink: #1a1e23;
+  --muted: #59626d;
+  --stud: #9aa4af;
+  --link: #2450d6;
+  --signal: #9a5f0c;
+  --code-bg: #dde1e6;
+
+  --sans: 'Archivo', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --indent: 1.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --baseplate: #1b1f24;
+    --ink: #e4e8ec;
+    --muted: #9ba5b0;
+    --stud: #4c5560;
+    --link: #8fa8ff;
+    --signal: #e3a54a;
+    --code-bg: #242a31;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--baseplate);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variation-settings: 'wdth' 100;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0;
+}
+
+/* Layout: one left-aligned column, hierarchy drawn as an explorer tree */
+
+.tree {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vh, 7rem) 1.25rem 6rem;
+}
+
+.root {
+  margin-bottom: 3.5rem;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(3rem, 13vw, 6.5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  margin-top: 1.25rem;
+  max-width: 34em;
+  font-size: 1.1875rem;
+  color: var(--muted);
+}
+
+.group {
+  margin-top: 3rem;
+}
+
+.group-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+}
+
+.branch {
+  list-style: none;
+  margin: 0.75rem 0 0 0.5rem;
+  padding: 0 0 0 var(--indent);
+  border-left: 1px solid var(--stud);
+}
+
+.node {
+  position: relative;
+  padding: 0.25rem 0 0;
+}
+
+.node + .node {
+  margin-top: 2.25rem;
+}
+
+/* horizontal tick from the branch line to each child */
+.node::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--indent) * -1);
+  top: 1.05em;
+  width: calc(var(--indent) - 0.5rem);
+  border-top: 1px solid var(--stud);
+}
+
+/* close the branch line under the last child */
+.node:last-child::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--indent) * -1 - 1px);
+  top: calc(1.05em + 1px);
+  bottom: 0;
+  width: 1px;
+  background: var(--baseplate);
+}
+
+.node-name {
+  display: inline;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 90;
+}
+
+.node-name a {
+  color: inherit;
+  text-decoration-color: var(--stud);
+}
+
+.node-name a:hover {
+  text-decoration-color: currentColor;
+}
+
+.node-lang {
+  display: inline;
+  margin-left: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.node-summary {
+  margin-top: 0.4rem;
+  max-width: 36em;
+}
+
+.node-detail {
+  margin-top: 0.4rem;
+  max-width: 36em;
+  color: var(--muted);
+}
+
+.measure {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.measure-value {
+  color: var(--signal);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--code-bg);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --indent: 1.1rem;
+  }
+
+  .node-name {
+    font-size: 1.375rem;
+  }
 }
