@@ -506,6 +506,137 @@ a:focus-visible,
   border-bottom: 1px solid var(--button-highlight);
 }
 
+/* Boot screen */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  background: #000;
+  color: #c0c0c0;
+  cursor: default;
+}
+
+/* 98.css draws <pre> as a white sunken field; the BIOS text sits on bare black */
+.boot-lines {
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.boot-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.boot-logo {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+}
+
+.boot-hint {
+  position: absolute;
+  left: 28px;
+  bottom: 24px;
+  margin: 0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 16px;
+}
+
+/* Shut down: dithered screen behind the dialog, as in Windows 95 */
+
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+.shutdown {
+  width: min(440px, 100%);
+}
+
+.shutdown-body {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  margin: 16px;
+}
+
+.shutdown-body p {
+  margin: 0 0 12px;
+}
+
+.shutdown-body .field-row {
+  margin: 8px 0;
+}
+
+.shutdown-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.power-off {
+  all: unset;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #000;
+  text-align: center;
+  cursor: pointer;
+}
+
+.power-off-text {
+  color: #ff8a00;
+  font-family: var(--ui-font);
+  font-weight: bold;
+  font-size: clamp(24px, 5vw, 44px);
+  line-height: 1.3;
+}
+
+.power-off-hint {
+  color: #808080;
+  font-family: var(--ui-font);
+  font-size: 14px;
+}
+
+.power-off:focus-visible .power-off-hint {
+  color: #c0c0c0;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-cursor {
+    animation: none;
+  }
+}
+
 /* Small screens: no free-floating windows, stack them instead */
 
 @media (max-width: 767px) {
@@ -543,6 +674,23 @@ a:focus-visible,
 
   .app-window.maximized {
     height: auto;
+  }
+
+  .boot-logo {
+    display: none;
+  }
+
+  .boot {
+    padding: 20px 16px;
+  }
+
+  .boot-lines,
+  .boot-hint {
+    font-size: 14px;
+  }
+
+  .boot-hint {
+    left: 16px;
   }
 
   .explorer {

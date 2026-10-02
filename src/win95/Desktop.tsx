@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentType, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { projects } from '../projects'
+import { useRepoStats } from './github'
 import {
   ComputerIcon,
   FileIcon,
   FolderIcon,
   GlobeIcon,
   MailIcon,
+  PowerIcon,
   SpeakerIcon,
 } from './icons'
 
@@ -72,11 +74,20 @@ function useClock() {
   }
 }
 
-function Desktop() {
+function Desktop({
+  ready,
+  onShutDown,
+}: {
+  ready: boolean
+  onShutDown: (restart: boolean) => void
+}) {
   const [windows, setWindows] = useState(initialWindows)
   const [startOpen, setStartOpen] = useState(false)
   const [startUsed, setStartUsed] = useState(false)
   const [hangul, setHangul] = useState(true)
+  const [shutdownOpen, setShutdownOpen] = useState(false)
+  const [restart, setRestart] = useState(false)
+  const stats = useRepoStats()
   const [selected, setSelected] = useState(projects[0].name)
   const clock = useClock()
   const topZ = Math.max(...Object.values(windows).map((w) => w.z))
@@ -99,6 +110,19 @@ function Desktop() {
   }
 
   const project = projects.find((p) => p.name === selected) ?? projects[0]
+  const stat = stats?.[project.repo.split('/').pop() ?? '']
+  const explorerStatus = [`${projects.length} object(s)`, project.language]
+  if (stat && stat.stars > 0) {
+    explorerStatus.push(`${stat.stars} ${stat.stars === 1 ? 'star' : 'stars'}`)
+  }
+  if (stat) {
+    explorerStatus.push(`Last push ${new Date(stat.pushedAt).toLocaleDateString()}`)
+  }
+
+  const closeShutdown = () => {
+    setShutdownOpen(false)
+    setRestart(false)
+  }
 
   return (
     <div className="desktop" onPointerDown={() => setStartOpen(false)}>
@@ -158,7 +182,7 @@ function Desktop() {
         active={active === 'explorer'}
         onFocus={focus}
         onPatch={patch}
-        status={[`${projects.length} object(s)`, project.language]}
+        status={explorerStatus}
       >
         <div className="window-body explorer">
           <ul className="tree-view explorer-tree">
@@ -238,7 +262,7 @@ function Desktop() {
           <ComputerIcon size={20} />
           <b>Start</b>
         </button>
-        {!startUsed && (
+        {ready && !startUsed && (
           <p className="begin-tip" aria-hidden="true">
             Click here to begin
           </p>
@@ -311,10 +335,78 @@ function Desktop() {
                   GitHub
                 </a>
               </li>
+              <li className="start-sep" role="separator" />
+              <li>
+                <button
+                  onClick={() => {
+                    setStartOpen(false)
+                    setShutdownOpen(true)
+                  }}
+                >
+                  <PowerIcon size={32} />
+                  Shut Down...
+                </button>
+              </li>
             </ul>
           </nav>
         )}
       </footer>
+
+      {shutdownOpen && (
+        <div
+          className="dim"
+          onPointerDown={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.key === 'Escape' && closeShutdown()}
+        >
+          <div
+            className="window shutdown"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shutdown-title"
+          >
+            <div className="title-bar">
+              <div className="title-bar-text" id="shutdown-title">
+                Shut Down Hawakiki 95
+              </div>
+              <div className="title-bar-controls">
+                <button aria-label="Close" onClick={closeShutdown} />
+              </div>
+            </div>
+            <div className="window-body shutdown-body">
+              <PowerIcon size={48} />
+              <div>
+                <p>Are you sure you want to:</p>
+                <div className="field-row">
+                  <input
+                    id="shutdown-off"
+                    type="radio"
+                    name="shutdown"
+                    checked={!restart}
+                    onChange={() => setRestart(false)}
+                  />
+                  <label htmlFor="shutdown-off">Shut down the computer?</label>
+                </div>
+                <div className="field-row">
+                  <input
+                    id="shutdown-restart"
+                    type="radio"
+                    name="shutdown"
+                    checked={restart}
+                    onChange={() => setRestart(true)}
+                  />
+                  <label htmlFor="shutdown-restart">Restart the computer?</label>
+                </div>
+                <div className="shutdown-actions">
+                  <button className="default" autoFocus onClick={() => onShutDown(restart)}>
+                    Yes
+                  </button>
+                  <button onClick={closeShutdown}>No</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

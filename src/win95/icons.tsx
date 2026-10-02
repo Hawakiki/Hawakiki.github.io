@@ -60,6 +60,10 @@ export function GlobeIcon(props: IconProps) {
   return <PixelIcon art={globeArt} {...props} />
 }
 
+export function PowerIcon(props: IconProps) {
+  return <PixelIcon art={powerArt} {...props} />
+}
+
 export function SpeakerIcon(props: IconProps) {
   return <PixelIcon art={speakerArt} {...props} />
 }
@@ -142,6 +146,25 @@ const globeArt = toPaths([
   '..kbbbbbbbbbbk..',
   '...kkbbbbbbkk...',
   '.....kkkkkk.....',
+])
+
+const powerArt = toPaths([
+  '................',
+  '.kkkkkkkkkkkkkk.',
+  '.kwwwwwwwwwwwdk.',
+  '.kwkkkkkkkkkkdk.',
+  '.kwknnnnnnnnkdk.',
+  '.kwknnnnnnnnkdk.',
+  '.kwknnnnnnnnkdk.',
+  '.kwknnnnnnnnkdk.',
+  '.kwknnnnnnnnkdk.',
+  '.kwkkkkkkkkkkdk.',
+  '.kwggggggggggdk.',
+  '.kddddddddddddk.',
+  '.kkkkkkkkkkkkkk.',
+  '......kddk......',
+  '...kwwwwwwwwk...',
+  '...kkkkkkkkkk...',
 ])
 
 const speakerArt = toPaths([
