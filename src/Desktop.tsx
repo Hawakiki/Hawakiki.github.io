@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ComponentType, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
-import { projects } from '../projects'
+import { projects } from './projects'
 import { useRepoStats } from './github'
 import {
   ComputerIcon,
